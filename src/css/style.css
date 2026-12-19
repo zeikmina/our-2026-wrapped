@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --midnight: #0f173d;
+  --navy: #172554;
+  --amber: #F2A65A;
+  --champagne: #F6DFA8;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--midnight);
+  color: var(--white);
+  font-family: Georgia, serif;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background:
+          radial-gradient(
+                  circle at center,
+                  var(--navy) 0%,
+                  var(--midnight) 75%
+          );
+
+}
+
+.intro h1 {
+  color: var(--champagne);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: normal;
+  margin: 1rem 0;
+}
+
+.subtitle {
+  color: var(--amber);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.description {
+  color: var(--champagne);
+  opacity: 0.8;
+  font-style: italic;
+}
