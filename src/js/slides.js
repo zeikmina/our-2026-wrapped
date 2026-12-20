@@ -1,12 +1,12 @@
 export const slides = [
     {
         id: 'greeting',
-        title: 'A year of us',
-        subtitle: "It's been quite a year, hasn't it?"
+        title: "2026 WRAPPED",
+        subtitle: "THIS IS OUR"
     },
     {
         id: 'memories',
-        title: 'A year of us',
+        title: 'A Year Of Us and Five Months Of Being Yours',
         subtitle: "We've made so many memories together."
     },
     {
