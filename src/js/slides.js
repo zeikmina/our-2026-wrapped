@@ -11,8 +11,8 @@ export const slides = [
     },
     {
         id: 'nicknames',
-        title: 'The names we call each other',
-        subtitle: 'A little collection of our favorites.'
+        title: "We've called each other ...",
+        subtitle: '*looks into the sheets*'
     },
     {
         id: 'food',

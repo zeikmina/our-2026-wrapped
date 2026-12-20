@@ -100,3 +100,124 @@
     opacity: 0.2;
     cursor: not-allowed;
 }
+
+/* NICKNAME SLIDE */
+
+.nickname-slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    gap: 5rem;
+    padding: 3rem 0;
+    position: relative;
+    background: radial-gradient(
+            ellipse at center,
+            #172554 0%,
+            #0f173d 75%
+    );
+}
+
+.nickname-slide .slide-navigation {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nickname-heading {
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+.nickname-heading p {
+    color: var(--amber);
+    letter-spacing: 0.3em;
+    font-size: 0.7rem;
+    margin-bottom: 1.5rem;
+}
+
+.nickname-heading h1 {
+    color: var(--champagne);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: normal;
+    margin-bottom: 1rem;
+}
+
+.nickname-heading span {
+    color: var(--champagne);
+    opacity: 0.65;
+    font-style: italic;
+}
+
+.nickname-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow: hidden;
+}
+
+.nickname-track {
+    display: flex;
+    width: max-content;
+    gap: 1.2rem;
+}
+
+.nickname-item {
+    flex-shrink: 0;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(242, 166, 90, 0.6);
+    border-radius: 20px;
+    color: var(--champagne);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    white-space: nowrap;
+    background: rgba(23, 37, 84, 0.6);
+}
+
+.track-forward {
+    animation: scrollForward 12s linear infinite;
+}
+
+.track-backward {
+    animation: scrollBackward 12s linear infinite;
+}
+
+@keyframes scrollForward {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scrollBackward {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .nickname-slide {
+        gap: 3rem;
+    }
+
+    .nickname-item {
+        padding: 0.8rem 1.4rem;
+    }
+
+    .nickname-track {
+        gap: 0.8rem;
+    }
+}
