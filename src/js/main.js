@@ -10,40 +10,26 @@ export function initializePresentation() {
         const slide = slides[currentIndex];
 
         app.innerHTML = `
-        <div class="presentation">
-
+            <div class="presentation">
                 <div class="progress-container">
                     <div class="progress-bar" style="width: ${((currentIndex + 1) / slides.length) * 100}%"></div>
                 </div>
 
-                <section class="slide" key="${slide.id}">
+                <section class="slide">
                     <p class="slide-number">
                         ${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}
                     </p>
 
                     <div class="slide-content">
-                        <p class="slide-subtitle">
-                            ${slide.subtitle}
-                        </p>
-
+                        <p class="slide-subtitle">${slide.subtitle}</p>
                         <h1>${slide.title}</h1>
                     </div>
 
                     <div class="slide-navigation">
-                        <button
-                            id="previous"
-                            aria-label="Previous slide"
-                            ${currentIndex === 0 ? 'disabled' : ''}
-                        >
-                            &#8592;
-                        </button>
-
-                        <button id="next" aria-label="Next slide" ${currentIndex === slides.length - 1 ? 'disabled' : ''}>
-                            &#8594;
-                        </button>
+                        <button id="previous" ${currentIndex === 0 ? 'disabled' : ''}>←</button>
+                        <button id="next" ${currentIndex === slides.length - 1 ? 'disabled' : ''}>→</button>
                     </div>
                 </section>
-
             </div>
         `;
 
@@ -52,7 +38,7 @@ export function initializePresentation() {
     }
 
     function nextSlide() {
-        if (currentIndex < slides.length - 1) currentIndex++; {
+        if (currentIndex < slides.length - 1) {
             currentIndex++;
             renderSlide();
         }
@@ -66,6 +52,14 @@ export function initializePresentation() {
     }
 
     renderSlide();
+
+    const presentation = app.querySelector('.presentation');
+
+    presentation.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+        presentation.classList.add('visible');
+    });
 
     initializeNavigation(app, previousSlide, nextSlide);
 }

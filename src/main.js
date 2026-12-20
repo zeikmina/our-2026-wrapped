@@ -3,5 +3,8 @@ import './css/slides.css';
 import './css/animations.css';
 
 import { initializePresentation } from './js/main.js';
+import { showIntro } from './js/intro.js';
 
-initializePresentation();
+showIntro(() => {
+    initializePresentation()
+});

@@ -1,7 +1,7 @@
 export const slides = [
     {
         id: 'greeting',
-        title: 'To my love',
+        title: 'A year of us',
         subtitle: "It's been quite a year, hasn't it?"
     },
     {

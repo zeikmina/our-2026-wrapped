@@ -2,6 +2,13 @@
     min-height: 100vh;
     position: relative;
     overflow: hidden;
+
+    opacity: 0;
+    transition: opacity 2.5s ease;
+}
+
+.presentation.visible {
+    opacity: 1;
 }
 
 .progress-container {
@@ -39,7 +46,6 @@
 .slide-content {
     max-width: 900px;
     text-align: center;
-    animation: slideReveal 0.8s ease both;
 }
 
 .slide-content h1 {

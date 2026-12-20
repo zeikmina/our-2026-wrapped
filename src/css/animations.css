@@ -9,3 +9,24 @@
         transform: translateY(0);
     }
 }
+
+/* INTRO FADE OUT */
+
+.intro-screen {
+    transition: opacity 1.2s ease;
+}
+
+.intro-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
