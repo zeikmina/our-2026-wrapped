@@ -14,7 +14,7 @@ export const promisesSlide = {
         const timer = setInterval(() => {
             count += 137;
             counters.forEach((counter, index) => {
-                counter.textContent = (count * (index + 2)).toLocaleString();
+                counter.textContent = (count * [25, 3, 4, 5][index]).toLocaleString();
             });
         }, 50);
 
