@@ -18,7 +18,7 @@ export const content = {
         text: '[ADD_MOVIE_COMMENT]',
         image: ''
       })),
-  smileStart: 10000,
+  smileStart: 1000000,
   futureSmileStart: 1000000,
   letter: [
     'you have made me smile more times than I can count.',
