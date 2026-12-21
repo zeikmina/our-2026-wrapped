@@ -462,3 +462,29 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .timeline li { animation: none; text-shadow: 0 0 14px var(--amber); }
 }
+
+/* PASSWORD SCREEN */
+.password-line {
+    display: block;
+    width: min(16rem, 80vw);
+    margin: 1rem auto 0;
+    padding: 0.6rem 0 calc(0.6rem + 12px);
+    border: none;
+    border-radius: 0;
+    outline: none;
+    color: var(--champagne);
+    font: inherit;
+    text-align: center;
+    --glow: rgba(242, 166, 90, 0.45);
+    background:
+            linear-gradient(var(--amber), var(--amber)) left 0 bottom 12px / 100% 1px no-repeat,
+            radial-gradient(ellipse 50% 100% at top, var(--glow), transparent) bottom / 100% 12px no-repeat;
+}
+
+.password-line:focus {
+    --glow: rgba(242, 166, 90, 0.85);
+}
+
+.intro-content .star-button {
+    margin-top: 2rem;
+}

@@ -5,7 +5,6 @@ import './css/animations.css';
 import { initializePresentation } from './js/main.js';
 import { playTrack } from './js/music.js';
 import { showIntro } from './js/intro.js';
+import { unlock } from './js/gate.js';
 
-showIntro(() => {
-    initializePresentation()
-}, () => playTrack('greeting'));
+unlock().then(() => showIntro(initializePresentation, () => playTrack('greeting')));
