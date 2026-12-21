@@ -1,4 +1,4 @@
-export function showIntro(onComplete) {
+export function showIntro(onComplete, onStart) {
     const app = document.querySelector('#app');
 
     app.innerHTML = `
@@ -41,6 +41,7 @@ export function showIntro(onComplete) {
 
     starButton.addEventListener('click', () => {
         starButton.disabled = true;
+        onStart?.();
 
         intro.classList.add('fade-out');
 
