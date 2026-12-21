@@ -4,7 +4,7 @@
     overflow: hidden;
 
     opacity: 0;
-    transition: opacity 2.5s ease;
+    transition: opacity 1s ease;
 }
 
 .presentation.visible {
@@ -35,12 +35,11 @@
     justify-content: center;
     position: relative;
     padding: 3rem 2rem;
-    background:
-            radial-gradient(
-                    ellipse at center,
-                    var(--navy) 0%,
-                    var(--midnight) 75%
-            );
+    background: radial-gradient(
+            ellipse at center,
+            var(--navy) 0%,
+            var(--midnight) 75%
+    );
 }
 
 .slide-content {
@@ -112,11 +111,7 @@
     gap: 5rem;
     padding: 3rem 0;
     position: relative;
-    background: radial-gradient(
-            ellipse at center,
-            #172554 0%,
-            #0f173d 75%
-    );
+    background: radial-gradient(ellipse at center, #172554 0%, #0f173d 75%);
 }
 
 .nickname-slide .slide-navigation {
@@ -219,5 +214,216 @@
 
     .nickname-track {
         gap: 0.8rem;
+    }
+}
+
+/* SLIDE CONTENT */
+.slide {
+    padding: 4.5rem 1.2rem 7rem;
+}
+.slide-content {
+    width: 100%;
+}
+.slide-content h1 {
+    margin: 0.6rem 0 1.8rem;
+    font-size: clamp(2rem, 7vw, 4.5rem);
+}
+.slide-navigation,
+.nickname-slide .slide-navigation {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    z-index: 10;
+}
+.slide-navigation button {
+    background: var(--midnight);
+}
+.slide-number {
+    z-index: 10;
+    top: 1.3rem;
+    right: 1.2rem;
+}
+.pill {
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--amber);
+    border-radius: 99px;
+    background: var(--midnight);
+    color: var(--champagne);
+    font: inherit;
+    cursor: pointer;
+}
+.music {
+    position: fixed;
+    top: 0.8rem;
+    left: 0.8rem;
+    z-index: 20;
+    font-size: 0.8rem;
+}
+button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+.prose {
+    max-width: 36rem;
+    margin: auto;
+    line-height: 1.75;
+    color: var(--champagne);
+}
+.line {
+    margin-bottom: 1rem;
+    animation: slideReveal 1.2s calc(var(--i) * 0.5s) both;
+}
+.letter {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-style: italic;
+}
+.letter .line {
+    animation-duration: 2.5s;
+    animation-delay: calc(var(--i) * 2.2s + 1s);
+}
+.slide-letter {
+    background: radial-gradient(circle at top, #172554, #050818 60%);
+    animation: slideFadeIn 2s;
+}
+.timeline {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+.timeline li {
+    width: 1.6rem;
+    padding-top: 0.7rem;
+    border-top: 2px solid #ffffff44;
+    animation: slideReveal 0.5s calc(var(--i) * 0.2s) both;
+}
+.timeline .ours {
+    border-color: var(--amber);
+    color: var(--amber);
+}
+.cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+.cards h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    color: var(--champagne);
+    margin: 0.6rem 0;
+}
+.cards b {
+    color: var(--amber);
+    font-size: 2rem;
+}
+.photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid #f2a65a99;
+    overflow: hidden;
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+}
+.posters .photo {
+    aspect-ratio: 2 / 3;
+}
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.reveal,
+.big {
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    color: var(--amber);
+    margin: 0.5rem 0 1.2rem;
+    animation: slideReveal 1s both;
+}
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    height: 48vh;
+    overflow: hidden;
+}
+.column {
+    align-self: start;
+    animation: scrollUp 18s linear infinite;
+}
+.column:nth-child(2) {
+    animation-direction: reverse;
+}
+.column > div {
+    display: grid;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+.column,
+.column .photo {
+    min-width: 0;
+}
+.column .photo {
+    aspect-ratio: 3 / 4;
+}
+@keyframes scrollUp {
+    to {
+        transform: translateY(-50%);
+    }
+}
+.counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1rem;
+}
+.counters dd {
+    font-size: clamp(1.6rem, 6vw, 3.5rem);
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+}
+/* half a gap, so the nickname loop has no seam */
+@keyframes scrollForward {
+    to {
+        transform: translateX(calc(-50% - 0.6rem));
+    }
+}
+@keyframes scrollBackward {
+    from {
+        transform: translateX(calc(-50% - 0.6rem));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .cards li {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        column-gap: 1rem;
+        text-align: left;
+        align-items: center;
+    }
+    .cards .photo {
+        grid-row: span 2;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .line,
+    .timeline li,
+    .column {
+        animation: none;
+    }
+    .gallery {
+        overflow-y: auto;
     }
 }
