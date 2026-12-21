@@ -2,29 +2,27 @@ import { content } from './content.js';
 
 const audio = new Audio();
 audio.loop = true;
-let timer, muted = false;
+let timer, level = 0, muted = false;
 
 function fade(target, done) {
   clearInterval(timer);
   timer = setInterval(() => {
-    const step = Math.sign(target - audio.volume) * 0.05;
-    const next = Math.abs(target - audio.volume) <= 0.05 ?
-        target : audio.volume + step;
-    audio.volume = Math.min(1, Math.max(0, next));
-    if (next === target) {
+    const gap = target - level;
+    level = Math.abs(gap) <= 0.05 ? target : level + Math.sign(gap) * 0.05;
+    audio.volume = level;
+    if (level === target) {
       clearInterval(timer);
       done?.();
     }
   }, 40);
 }
-
 export function playTrack(id) {
   const start = () => {
     audio.src = content.music[id];
-    audio.volume = 0;
+    level = audio.volume = 0;
     audio.play().catch(
         () => {});
-    fade(0.7);
+    fade(0.05);
   };
   if (audio.paused) start();
   else fade(0, start);
