@@ -10,6 +10,22 @@ function applyUrls(urls) {
   for (const id in content.music) content.music[id] = link(content.music[id]);
 }
 
+async function preload() {
+  [...content.foods, ...content.movies].map(item => item.image)
+      .concat(content.cats)
+      .filter(Boolean)
+      .forEach(src => { new Image().src = src; });
+
+  for (const [id, url] of Object.entries(content.music)) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) content.music[id] = URL.createObjectURL(await response.blob());
+    } catch {
+      // keep the original link
+    }
+  }
+}
+
 export function unlock() {
   if (!endpoint) return Promise.resolve(); // no Supabase configured: local files
 
@@ -38,6 +54,7 @@ export function unlock() {
           throw new Error(response.status === 401 ? 'Nuh Uhh' : 'Something went wrong. Try again.');
         }
         applyUrls(await response.json());
+        preload();
         setTimeout(() => location.reload(), 3600_000); // links expire after an hour
         resolve();
       } catch (error) {
