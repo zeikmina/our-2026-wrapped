@@ -20,7 +20,7 @@ export const content = {
       })),
   smileStart: 10000,
   futureSmileStart: 1000000,
-  letter: ['To Kirsten,',
+  letter: [
     'you have made me smile more times than I can count.',
     'You have filled my life with so much care, love, and joy, and I hope to do the same for you, and more.',
     'Spending this entire year with you has been a blessing.',
