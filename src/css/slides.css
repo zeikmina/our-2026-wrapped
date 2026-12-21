@@ -427,3 +427,38 @@ button:focus-visible {
         overflow-y: auto;
     }
 }
+
+/* EZKI glow */
+.timeline { gap: 1rem; }
+.timeline li {
+    width: 3rem;
+    font-size: 2.2rem;
+    color: var(--champagne);
+    border-top: 2px solid var(--amber);
+    animation: slideReveal 0.6s calc(var(--i) * 0.3s) both, glow 2.4s calc(var(--i) * 0.3s + 0.6s) ease-in-out infinite;
+}
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 6px var(--amber); }
+    50% { text-shadow: 0 0 14px var(--amber), 0 0 36px var(--amber); }
+}
+.big { font-variant-numeric: tabular-nums; }
+
+/* ENDING: dark, with the light on the title */
+.slide-ending {
+    padding: 7rem 1.2rem;
+    background: radial-gradient(circle at center, #172554 0%, #050818 60%);
+    animation: slideFadeIn 2s;
+}
+.slide-ending .slide-content { display: flex; flex-direction: column; align-items: center; }
+.slide-ending h1 {
+    order: -1;
+    font-size: clamp(2.8rem, 10vw, 6.5rem);
+    text-shadow: 0 0 24px var(--amber), 0 0 60px rgba(242, 166, 90, 0.5);
+    animation: slideReveal 2.5s 0.8s both;
+}
+.slide-ending .slide-subtitle, .slide-ending .replay { animation: slideFadeIn 1.5s 2.8s both; }
+.slide-ending .replay { margin-top: 2.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline li { animation: none; text-shadow: 0 0 14px var(--amber); }
+}

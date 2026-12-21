@@ -18,7 +18,8 @@ export const content = {
         text: '[ADD_MOVIE_COMMENT]',
         image: ''
       })),
-  smileCount: "∞", // [ADD_SMILE_COUNT]
+  smileStart: 10000,
+  futureSmileStart: 1000000,
   letter: ['To Kirsten,',
     'you have made me smile more times than I can count.',
     'You have filled my life with so much care, love, and joy, and I hope to do the same for you, and more.',
