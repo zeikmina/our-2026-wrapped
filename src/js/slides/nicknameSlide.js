@@ -1,3 +1,5 @@
+import { content } from '../content.js';
+
 const nicknames = {
     firstRow: [
         "Ezekiel",
@@ -97,3 +99,9 @@ export function renderNicknameSlide() {
         </section>
     `;
 }
+
+export const nicknameSlide = {
+    id: 'nicknames',
+    title: 'Our Nicknames',
+    body: renderNicknameSlide
+};

@@ -1,6 +1,6 @@
 import { slides } from './slides.js';
 import { initializeNavigation } from './navigation.js';
-import { renderNicknameSlide } from './nicknameSlide.js';
+import { renderNicknameSlide } from './slides/nicknameSlide.js';
 import { playTrack, createMusicToggle } from './music.js';
 
 export function initializePresentation() {
